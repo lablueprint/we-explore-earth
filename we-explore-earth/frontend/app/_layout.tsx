@@ -19,6 +19,10 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
+    console.log("API URL:", process.env.EXPO_PUBLIC_API_URL);
+  }, []);
+
+  useEffect(() => {
     if (error) throw error;
   }, [error]);
 

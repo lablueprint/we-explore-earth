@@ -24,6 +24,8 @@ export default function LoginPage() {
       }
     
       try {
+        const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+
         const response = await fetch(
           `${process.env.EXPO_PUBLIC_API_URL}/users/login`,
           {
