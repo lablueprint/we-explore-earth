@@ -21,6 +21,8 @@ function CustomTabBar({ state, navigation }: BottomTabBarProps) {
         const isFocused = state.index === index;
         const Icon = TAB_ICONS[index];
 
+        if (!Icon) return null;
+
         const onPress = () => {
           const event = navigation.emit({
             type: 'tabPress',
