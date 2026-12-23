@@ -45,11 +45,6 @@ yarn-error.*
 *.tsbuildinfo
 frontend/expo-env.d.ts
 
-# Lock files
-package-lock.json
-frontend/package-lock.json
-backend/package-lock.json
-
 # Generated native folders
 frontend/ios
 frontend/android
