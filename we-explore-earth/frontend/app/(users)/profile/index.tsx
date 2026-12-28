@@ -4,6 +4,7 @@ import { ScrollView } from "react-native";
 import { ProfileInfo } from "@/app/components/Profile/profileInfo";
 import { UserForm } from "@/app/components/Profile/userForm";
 import { LogoutButton } from "@/app/components/Profile/logoutButton";
+import { DeleteAccountButton } from "@/app/components/Profile/deleteAccountButton";
 
 export default function ProfileScreen() {
   const [isEditing, setIsEditing] = useState(false);
@@ -19,6 +20,7 @@ export default function ProfileScreen() {
         <>
           <ProfileInfo onEdit={() => setIsEditing(true)} />
           <LogoutButton />
+          <DeleteAccountButton />
         </>
       )}
     </ScrollView>

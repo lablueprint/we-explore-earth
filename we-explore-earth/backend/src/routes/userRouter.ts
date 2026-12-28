@@ -13,6 +13,7 @@ import {
   signupUser,
   loginUser,
   resetPassword,
+  deleteAccount,
 } from "../controllers/userController";
 
 const router = express.Router();
@@ -53,5 +54,8 @@ router.post("/login", loginUser);
 
 // POST /users/reset for resetting the user password by email
 router.post("/reset", resetPassword);
+
+// POST /users/delete-account - permanently delete the caller's account (requires password)
+router.post("/delete-account", deleteAccount);
 
 export default router;

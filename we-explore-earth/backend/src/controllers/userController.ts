@@ -326,6 +326,68 @@ export async function loginUser(req: Request, res: Response) {
   }
 };
 
+// POST /users/delete-account
+// Permanently deletes the caller's account. Requires the account's email and
+// password so that only the owner can delete it.
+export async function deleteAccount(req: Request, res: Response) {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ error: "Email and password are required" });
+    }
+
+    // Verify the password with Firebase Auth; the uid comes from Firebase, not the client.
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${process.env.FIREBASE_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: String(email).trim().toLowerCase(),
+        password,
+        returnSecureToken: true,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.localId) {
+      return res.status(401).json({ error: "Incorrect password" });
+    }
+
+    const uid: string = data.localId;
+    const userRef = db.collection("users").doc(uid);
+    const userDoc = await userRef.get();
+
+    // Remove the user from the attendee list of every event they RSVP'd to.
+    if (userDoc.exists) {
+      const userEvents: UserRSVP[] = userDoc.data()?.events ?? [];
+
+      await Promise.all(
+        userEvents.map(async ({ eventID }) => {
+          const eventRef = db.collection("events").doc(eventID);
+          const eventDoc = await eventRef.get();
+          if (!eventDoc.exists) return;
+
+          const attendees = (eventDoc.data()?.attendees ?? []).filter(
+            (a: { userID: string }) => a.userID !== uid
+          );
+          await eventRef.update({ attendees });
+        })
+      );
+
+      await userRef.delete();
+    }
+
+    // Delete the Firebase Auth account last, so a failure above can be retried.
+    await admin.auth().deleteUser(uid);
+
+    return res.status(200).json({ message: "Account deleted successfully" });
+  } catch (error: any) {
+    console.error("Error deleting account:", error);
+    return res.status(500).json({ error: "Failed to delete account" });
+  }
+}
+
 // POST /users/reset for resetting the user password by email
 export async function resetPassword(req: Request, res: Response) {
   try {
