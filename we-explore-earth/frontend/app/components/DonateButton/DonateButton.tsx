@@ -4,7 +4,7 @@ import { styles } from './styles';
 
 export default function DonateButton() {
     const handlePress = async () => {
-        const url = 'https://weexploreearth.com/donate';
+        const url = 'https://weexploreearth.org/donate';
         const supported = await Linking.canOpenURL(url);
         if (supported) {
             await Linking.openURL(url);

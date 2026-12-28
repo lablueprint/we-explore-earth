@@ -111,8 +111,8 @@ export default function AboutPage() {
                         <ContactButton 
                             iconName="globe" 
                             title="Website contact form" 
-                            subtitle="weexploreearth.com/contact-us" 
-                            url="https://weexploreearth.com/contact-us" 
+                            subtitle="weexploreearth.org/contact-us" 
+                            url="https://weexploreearth.org/contact-us" 
                         />
                         <View style={styles.contactDivider} />
                         <ContactButton 
