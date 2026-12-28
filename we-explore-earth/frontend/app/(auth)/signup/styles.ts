@@ -73,6 +73,11 @@ export const styles = StyleSheet.create({
   privacyText: {
     color: '#355E2B',
     fontWeight: '600',
+    textDecorationLine: 'underline',
+  },
+  privacyCheckboxTouchable: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   signupButton: {
     backgroundColor: '#355E2B', 

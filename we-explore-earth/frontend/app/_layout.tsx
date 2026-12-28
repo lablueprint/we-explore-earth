@@ -48,6 +48,7 @@ export default function RootLayout() {
           <Stack.Screen name="(onboarding)" />
           <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
           <Stack.Screen name="rsvp-terms-placeholder" />
+          <Stack.Screen name="privacy-policy" />
         </Stack>
       </Provider>
     </SafeAreaProvider>

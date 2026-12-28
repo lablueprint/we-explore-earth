@@ -5,6 +5,7 @@ import { ProfileInfo } from "@/app/components/Profile/profileInfo";
 import { UserForm } from "@/app/components/Profile/userForm";
 import { LogoutButton } from "@/app/components/Profile/logoutButton";
 import { DeleteAccountButton } from "@/app/components/Profile/deleteAccountButton";
+import { PrivacyPolicyLink } from "@/app/components/Profile/privacyPolicyLink";
 import { styles as profileInfoStyles } from "@/app/components/Profile/profileInfo.styles";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
@@ -48,6 +49,7 @@ export default function AdminProfile() {
           <Text style={profileInfoStyles.sectionLabel}>ADMIN</Text>
           <AddAdmin />
           <LogoutButton />
+          <PrivacyPolicyLink />
           <DeleteAccountButton />
         </>
       )}

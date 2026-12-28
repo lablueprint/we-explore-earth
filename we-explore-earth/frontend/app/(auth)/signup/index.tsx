@@ -181,17 +181,26 @@ export default function SignupPage() {
                             <Text style={styles.checkboxText}>I consent to notifications</Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity 
-                            style={styles.checkboxContainer} 
-                            onPress={() => setPrivacy(!privacy)}
-                        >
-                            <View style={[styles.checkbox, privacy && styles.checkboxChecked]}>
-                                {privacy && <Text style={styles.checkmark}>✓</Text>}
-                            </View>
-                            <Text style={styles.checkboxText}>
-                                I accept the <Text style={styles.privacyText}>Privacy Policy</Text>
-                            </Text>
-                        </TouchableOpacity>
+                        {/* The link is a sibling of the checkbox touchable, not nested inside it,
+                            so tapping it opens the policy instead of toggling the checkbox. */}
+                        <View style={styles.checkboxContainer}>
+                            <TouchableOpacity
+                                style={styles.privacyCheckboxTouchable}
+                                onPress={() => setPrivacy(!privacy)}
+                            >
+                                <View style={[styles.checkbox, privacy && styles.checkboxChecked]}>
+                                    {privacy && <Text style={styles.checkmark}>✓</Text>}
+                                </View>
+                                <Text style={styles.checkboxText}>I accept the </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                onPress={() => router.push('/privacy-policy' as any)}
+                                accessibilityRole="link"
+                                hitSlop={{ top: 10, bottom: 10, left: 4, right: 10 }}
+                            >
+                                <Text style={[styles.checkboxText, styles.privacyText]}>Privacy Policy</Text>
+                            </TouchableOpacity>
+                        </View>
 
                         <TouchableOpacity style={styles.signupButton} onPress={handleSignup}>
                             <Text style={styles.buttonText}>Create account</Text>

@@ -5,6 +5,7 @@ import { ProfileInfo } from "@/app/components/Profile/profileInfo";
 import { UserForm } from "@/app/components/Profile/userForm";
 import { LogoutButton } from "@/app/components/Profile/logoutButton";
 import { DeleteAccountButton } from "@/app/components/Profile/deleteAccountButton";
+import { PrivacyPolicyLink } from "@/app/components/Profile/privacyPolicyLink";
 
 export default function ProfileScreen() {
   const [isEditing, setIsEditing] = useState(false);
@@ -20,6 +21,7 @@ export default function ProfileScreen() {
         <>
           <ProfileInfo onEdit={() => setIsEditing(true)} />
           <LogoutButton />
+          <PrivacyPolicyLink />
           <DeleteAccountButton />
         </>
       )}
